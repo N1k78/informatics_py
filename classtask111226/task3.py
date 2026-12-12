@@ -15,7 +15,7 @@
 
 # 2. Розмісти у вікні підписані поля, кнопку і напис для результату.
 # 3. Створи обробник події Click, що обчислює і виводить решту.
-# 4. Перевір проєкт для даних: сума 250 грн, сир 320 грн/кг, вода 18 грн, батон 35 грн. Решта: ________ грн
+# 4. Перевір проєкт для даних: сума 250 грн, сир 320 грн/кг, вода 18 грн, батон 35 грн. Решта: 65 грн
 
 print("start")
 
@@ -34,7 +34,7 @@ clic_count = 0
 FONT = ('Times New Roma', 15)
 window = tk.Tk()
 window.title("task3")
-window_size = '500x300'
+window_size = '480x560'
 
 class uEntery():
     def __init__(self):
@@ -89,6 +89,8 @@ if __name__ == "__main__":
     labelmoney.configure(
         text="сума грошей",
         )
+    labelmoney.pack(padx=20,pady=10)
+    money.pack(x=10, y=10)
     
     cheeze = uEntery()
     labelcheeze = tk.Label()
