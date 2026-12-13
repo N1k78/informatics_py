@@ -17,7 +17,6 @@
 # 3. Створи обробник події Click, що обчислює і виводить решту.
 # 4. Перевір проєкт для даних: сума 250 грн, сир 320 грн/кг, вода 18 грн, батон 35 грн. Решта: 65 грн
 
-print("start")
 
 import tkinter as tk
 
@@ -25,12 +24,11 @@ CHEEZE_COUNT = 0.3
 WATER_COUNT = 3
 BREAD_COUNT = 1
 
-def count(money_amount, cheeze_price, bread_price, water_price):
-    rezult = money_amount - (cheeze_price*CHEEZE_COUNT + bread_price*WATER_COUNT + water_price*BREAD_COUNT)
+def count(money_amount, cheeze_price, water_price, bread_price):
+    rezult = money_amount - (cheeze_price*CHEEZE_COUNT + water_price*WATER_COUNT + bread_price*BREAD_COUNT)
     return rezult
 
 
-clic_count = 0
 FONT = ('Times New Roma', 15)
 window = tk.Tk()
 window.title("task3")
@@ -65,7 +63,7 @@ def button_on_clic(event):
                 bread.uInput
                 )
             }'
-    except TypeError:
+    except (ValueError, TypeError):
         text2label= 'ERROR!'
     finally:
         label.configure(
@@ -116,7 +114,6 @@ if __name__ == "__main__":
     labelbread.pack(padx=20,pady=10)
     bread.pack(x=10, y=10)
     
-    button.pack(padx=10, pady=10)
     button.pack(padx=10, pady=10)
     button.bind("<ButtonRelease-1>", button_on_clic)
     window.mainloop() 

@@ -9,52 +9,31 @@
 
 import tkinter as tk
 
-clic_count = 0
-FONT = ('Times New Roma', 15)
+MY_NAME = "Нікіта"
+
 window = tk.Tk()
-window.title("task071226")
-window_size = '1000x200'
+window.title("task1")
+window.geometry("1000x200")
 
-class uEntery():
-    def __init__(self):
-        self.entery = tk.Entry()
-    
-    @property
-    def uInput(self):
-        return float(self.entery.get())
-    
-    def pack(self, x=10, y=10):
-        self.entery.pack(padx=x, pady=y)
 
-    def add_end(text):
-        return
-    
-    def clean():
-        self.entery
+def button_on_click(event):
+    my_entry.configure(bg="yellow")
+    my_entry.configure(fg="blue")
+    my_entry.configure(font=("Times New Roman", 16))
+    my_entry.configure(width=20 + 10)
+    my_entry.delete(0, tk.END)
+    my_entry.insert(0, "Поле слухається кнопки!")
 
-def button_on_clic(event):
-    global clic_count
-    button.configure(
-        text="Kyiv",
-        width=30,
-        height=3,
-        bg='#B55E28', 
-        fg='#3F2512', 
-        )
-    button.pack(padx=10, pady=50)
-    clic_count +=1
-    if clic_count == 2:
-        window.destroy()
-        
 
 if __name__ == "__main__":
-    window.geometry(window_size)
+    my_entry = tk.Entry(width=20, bd=5)
+    my_entry.pack(pady=40)
     button = tk.Button(
-        text="press button", 
-        activebackground="#E0B689",
-        activeforeground="#261509",
-        font=FONT,
-        )
-    button.pack(padx=10, pady=10)
-    button.bind("<ButtonRelease-1>", button_on_clic)
-    window.mainloop() 
+        text=MY_NAME,
+        width=12,
+        fg="white",
+        bg="green",
+    )
+    button.pack(pady=15)
+    button.bind("<ButtonRelease-1>", button_on_click)
+    window.mainloop()

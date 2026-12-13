@@ -15,9 +15,9 @@ def count(a, b):
 
 
 clic_count = 0
-FONT = ('Times New Roma', 15)
+FONT = ('Times New Roman', 15)
 window = tk.Tk()
-window.title("task111226")
+window.title("task2")
 window_size = '1000x500'
 
 class uEntery():
@@ -33,14 +33,13 @@ class uEntery():
 
 def button_on_clic(event):
     button.configure(
-        text="Calculate",
         bg='#B55E28', 
         fg='#3F2512', 
         )
     text2label = ''
     try:
         text2label= f'{count(a.uInput,b.uInput)}'
-    except TypeError:
+    except (ValueError, TypeError):
         text2label= 'ERROR!'
     finally:
         label.configure(
@@ -52,7 +51,7 @@ def button_on_clic(event):
 if __name__ == "__main__":
     window.geometry(window_size)
     button = tk.Button(
-        text="press button", 
+        text="Обчислити", 
         activebackground="#E0B689",
         activeforeground="#261509",
         font=FONT,
